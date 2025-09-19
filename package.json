@@ -6,10 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint:fix": "eslint ./src --ext .ts,.tsx --fix",
-    "lint:check": "eslint ./src --ext .ts,.tsx",
-    "format:check": "prettier --check ./src",
-    "format:fix": "prettier --write ./src",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier \"src/**/*.{ts,tsx,css}\" --write",
+    "format:check": "prettier \"src/**/*.{ts,tsx,css}\" --check",
     "preview": "vite preview",
     "prepare": "husky",
     "test": "vitest",
@@ -20,9 +20,9 @@
     "coverage:ui": "vitest --ui --coverage"
   },
   "lint-staged": {
-    "*.ts,*.tsx": [
+    "src/**/*.{ts,tsx}": [
       "npm run lint:fix",
-      "npm run format:fix",
+      "npm run format",
       "npm run test"
     ]
   },
